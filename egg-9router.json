@@ -1,0 +1,59 @@
+{
+  "_comment": "9Router (web-hosting container) egg for Pterodactyl 2.0 — by zymzz-id",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": "https://raw.githubusercontent.com/zymzz-id/web-hosting/main/egg-9router.json"
+  },
+  "name": "9Router (web-hosting)",
+  "author": "zymzz@zymzz.my.id",
+  "description": "9Router AI model router on the custom web-hosting container (Node.js 22, 9Router preinstalled). Dashboard & OpenAI-compatible API on port 20128.",
+  "features": null,
+  "file_denylist": [],
+  "docker_images": {
+    "web-hosting (Node 22 + 9Router)": "ghcr.io/zymzz-id/web-hosting:latest"
+  },
+  "startup": "9router --port {{PORT}} --host 0.0.0.0 --no-browser",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"on port\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "variables": [
+    {
+      "name": "Port",
+      "description": "Port for the 9Router dashboard and OpenAI-compatible API.",
+      "env_variable": "PORT",
+      "default_value": "20128",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|numeric|between:1,65535"
+    },
+    {
+      "name": "Initial Password",
+      "description": "Initial dashboard login password (defaults to 123456 if empty). Change it after first login.",
+      "env_variable": "INITIAL_PASSWORD",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:128"
+    },
+    {
+      "name": "Request Logs",
+      "description": "Enable request logs under logs/ (true/false).",
+      "env_variable": "ENABLE_REQUEST_LOGS",
+      "default_value": "false",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|in:true,false"
+    }
+  ],
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# 9Router is preinstalled in the web-hosting image.\ncd /mnt/server || exit 1\nmkdir -p logs data\necho \"web-hosting image ready — 9Router $(9router --version 2>/dev/null || echo 'update on first start')\"\nexit 0",
+      "entrypoint": "bash",
+      "container": "ghcr.io/pterodactyl/installers:debian"
+    }
+  },
+  "tags": ["9router", "web-hosting"]
+}
