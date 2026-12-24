@@ -1,0 +1,14 @@
+#!/bin/bash
+cd /home/container || exit 1
+
+# Make internal Docker IP address available to processes.
+INTERNAL_IP=$(ip route get 1 | awk '{print $(NF-2);exit}')
+export INTERNAL_IP
+
+echo "web-hosting container — Node $(node -v 2>/dev/null || echo none), 9Router $(9router --version 2>/dev/null || echo global)"
+
+# Replace Startup Variables and run the server command
+MODIFIED_STARTUP=$(echo -e ${STARTUP} | sed -e 's/{{/${/g' -e 's/}}/}/g')
+echo ":/home/container$ ${MODIFIED_STARTUP}"
+
+eval ${MODIFIED_STARTUP}
