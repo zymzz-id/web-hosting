@@ -1,5 +1,5 @@
 {
-  "_comment": "9Router (web-hosting container) egg for Pterodactyl 2.0 — by zymzz-id",
+  "_comment": "9Router (web-hosting container) egg for Pterodactyl 2.0 \u2014 runs the Next.js app server directly (headless-safe)",
   "meta": {
     "version": "PTDL_v2",
     "update_url": "https://raw.githubusercontent.com/zymzz-id/web-hosting/main/egg-9router.json"
@@ -12,7 +12,7 @@
   "docker_images": {
     "web-hosting (Node 22 + 9Router)": "ghcr.io/zymzz-id/web-hosting:latest"
   },
-  "startup": "9router --port {{PORT}} --host 0.0.0.0 --no-browser",
+  "startup": "HOME=/home/container DATA_DIR=/home/container/.9router INITIAL_PASSWORD=${INITIAL_PASSWORD} ENABLE_REQUEST_LOGS=${ENABLE_REQUEST_LOGS} PORT=${PORT} HOSTNAME=0.0.0.0 node /usr/local/lib/node_modules/9router/app/server.js",
   "config": {
     "files": "{}",
     "startup": "{\"done\": \"on port\"}",
@@ -50,10 +50,13 @@
   ],
   "scripts": {
     "installation": {
-      "script": "#!/bin/bash\n# 9Router is preinstalled in the web-hosting image.\ncd /mnt/server || exit 1\nmkdir -p logs data\necho \"web-hosting image ready — 9Router $(9router --version 2>/dev/null || echo 'update on first start')\"\nexit 0",
+      "script": "#!/bin/bash\n# 9Router is preinstalled in the web-hosting image.\ncd /mnt/server || exit 1\nmkdir -p logs data\necho \"web-hosting image ready \u2014 9Router $(9router --version 2>/dev/null || echo 'update on first start')\"\nexit 0",
       "entrypoint": "bash",
       "container": "ghcr.io/pterodactyl/installers:debian"
     }
   },
-  "tags": ["9router", "web-hosting"]
+  "tags": [
+    "9router",
+    "web-hosting"
+  ]
 }
