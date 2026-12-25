@@ -12,7 +12,7 @@
   "docker_images": {
     "web-hosting (Node 22 + 9Router)": "ghcr.io/zymzz-id/web-hosting:latest"
   },
-  "startup": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${DASH_USER} HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${DASH_PASSWORD} HERMES_NO_BROWSER=1 HOME=/home/container /home/container/.venv/bin/hermes dashboard --host 0.0.0.0 --port ${PORT} --no-open",
+  "startup": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${DASH_USER} HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${DASH_PASSWORD} HOME=/home/container setsid nohup /home/container/.venv/bin/hermes gateway run -q > /home/container/.hermes/logs/gateway.log 2>&1 & HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${DASH_USER} HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${DASH_PASSWORD} HERMES_NO_BROWSER=1 HOME=/home/container /home/container/.venv/bin/hermes dashboard --host 0.0.0.0 --port ${PORT} --no-open",
   "config": {
     "files": "{}",
     "startup": "{\"done\": \"dashboard\"}",
