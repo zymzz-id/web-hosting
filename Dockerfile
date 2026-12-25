@@ -11,6 +11,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git curl wget unzip zip ca-certificates iproute2 \
+        python3 python3-pip python3-venv python-is-python3 \
         sqlite3 jq nginx-light \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g 9router@latest npm@latest && npm cache clean --force

@@ -1,0 +1,62 @@
+{
+  "_comment": "Hermes Agent (web-hosting container) egg for Pterodactyl 2.0 \u2014 by zymzz-id",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": "https://raw.githubusercontent.com/zymzz-id/web-hosting/main/egg-hermes.json"
+  },
+  "name": "Hermes Agent (web-hosting)",
+  "author": "zymzz@zymzz.my.id",
+  "description": "Hermes Agent by Nous Research on the custom web-hosting container. Runs the web dashboard (config, API keys, sessions) with password auth.",
+  "features": null,
+  "file_denylist": [],
+  "docker_images": {
+    "web-hosting (Node 22 + 9Router)": "ghcr.io/zymzz-id/web-hosting:latest"
+  },
+  "startup": "HERMES_DASHBOARD_BASIC_AUTH_USERNAME=${DASH_USER} HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${DASH_PASSWORD} HERMES_NO_BROWSER=1 HOME=/home/container /home/container/.venv/bin/hermes dashboard --host 0.0.0.0 --port ${PORT} --no-open",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"dashboard\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "variables": [
+    {
+      "name": "Port",
+      "description": "Dashboard port.",
+      "env_variable": "PORT",
+      "default_value": "9119",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|numeric|between:1,65535"
+    },
+    {
+      "name": "Dashboard Username",
+      "description": "Dashboard login username.",
+      "env_variable": "DASH_USER",
+      "default_value": "zymzz",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:32"
+    },
+    {
+      "name": "Dashboard Password",
+      "description": "Dashboard login password (required for public bind).",
+      "env_variable": "DASH_PASSWORD",
+      "default_value": "D57DAJKNHZWHYOGRA2FYRXD3LOYU3CGF",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:128"
+    }
+  ],
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\nset -e\ncd /mnt/server\npython3 -m venv .venv\n.venv/bin/pip install --no-input hermes-agent\n# venv python binaries are built for a newer glibc; replace with symlinks to system python\nfor f in .venv/bin/python .venv/bin/python3 .venv/bin/python3.11; do rm -f \"$f\"; ln -s /usr/bin/python3.11 \"$f\"; done\n.venv/bin/hermes --version\nmkdir -p .hermes\nexit 0",
+      "entrypoint": "bash",
+      "container": "ghcr.io/zymzz-id/web-hosting:latest"
+    }
+  },
+  "tags": [
+    "hermes",
+    "web-hosting"
+  ]
+}
